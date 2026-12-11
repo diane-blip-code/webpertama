@@ -1,0 +1,3 @@
+<?php include '_atas.php';
+?><div class="panel"><h2>Riwayat Stok</h2><?php tabel("SELECT s.tgl_masuk t,p.nama,'Masuk',s.jumlah_masuk,'Produksi' FROM stok_batch s JOIN produk p ON p.id=s.produk_id UNION ALL SELECT k.tanggal,p.nama,'Keluar',k.jumlah,k.alasan FROM stok_keluar k JOIN produk p ON p.id=k.produk_id UNION ALL SELECT j.tanggal,p.nama,'Keluar',i.jumlah,j.kode FROM penjualan_item i JOIN penjualan j ON j.id=i.penjualan_id JOIN produk p ON p.id=i.produk_id WHERE j.status_kirim<>'batal' ORDER BY t DESC LIMIT 200", ['Tanggal','Produk','Jenis','Jumlah','Keterangan']); ?></div><?php
+include '_bawah.php';
